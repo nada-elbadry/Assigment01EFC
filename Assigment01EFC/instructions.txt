@@ -1,0 +1,49 @@
+﻿#region Code First – Conventions / Data Annotations / Migration Process
+
+/*
+========================================================
+🔹 Code First Workflow in EF Core
+========================================================
+
+✅ Step 1: Generate the Initial Migration
+----------------------------------------
+Open the Package Manager Console and run:
+    Add-Migration "InitialCreate"
+
+📌 What happens:
+- A folder called *Migrations* will be created in your project.
+- EF Core generates a class file with a name like:
+      20230915123456_InitialCreate.cs
+  (the numeric prefix is an auto-generated timestamp).
+
+✅ Step 2: Apply Migration to Database
+--------------------------------------
+Run:
+    Update-Database
+
+📌 What happens:
+- EF Core builds the database on SQL Server.
+- The database name will match the one in your connection string 
+  (either in `appsettings.json` or inside `OnConfiguring`).
+
+✅ Step 3: Confirm the Database
+-------------------------------
+- Tables are generated based on conventions and data annotations.
+- You can verify the schema directly in SQL Server.
+
+========================================================
+🔄 Optional: Resetting the Database
+========================================================
+If you need to start clean:
+1️⃣ Remove the *Migrations* folder from your project.  
+2️⃣ Manually drop the database in SQL Server.  
+3️⃣ Re-run:
+        Add-Migration "InitialCreate"
+        Update-Database
+
+➡ This will rebuild the database using the latest model 
+definitions and data annotations.
+========================================================
+*/
+
+#endregion
